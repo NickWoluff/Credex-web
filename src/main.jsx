@@ -40,53 +40,32 @@ function Icon({ name, size = 20 }) {
 function Brand({ compact = false }) {
   return (
     <span className={`brand-lockup ${compact ? 'compact' : ''}`}>
-      <span className="brand-symbol" aria-hidden="true"><i className="arc arc-red" /><i className="arc arc-blue" /><i className="arc arc-green" /><i className="arc arc-yellow" /></span>
+      <img className="brand-symbol" src="/assets/credex-icon.png" alt="" aria-hidden="true" />
       <strong>Credex</strong>
     </span>
   )
 }
 
-function QuotaCard({ label, value, detail, progress, color = 'blue', compact = false }) {
+function PhoneDemo({ className = '' }) {
   return (
-    <article className={`quota-card ${compact ? 'compact' : ''}`}>
-      <div className="quota-head"><span><i className={`live-dot ${color}`} />{label}</span><small>已连接</small></div>
-      <strong className="quota-value">{value}</strong>
-      <div className="quota-track"><i style={{ width: `${progress}%` }} className={color} /></div>
-      <p>{detail}</p>
-    </article>
-  )
-}
-
-function PhoneDemo({ styleMode = 'material' }) {
-  return (
-    <div className={`phone ${styleMode}`}>
+    <div className={`phone real-phone ${className}`}>
       <div className="phone-frame">
-        <div className="statusbar"><span>9:41</span><span className="status-icons">● ◒</span></div>
-        <div className="phone-topbar"><div><small>GOOD MORNING</small><h3>Credex</h3></div><button aria-label="添加服务"><Icon name="plus" size={18} /></button></div>
-        <div className="phone-content">
-          <QuotaCard label="OpenAI Codex · Weekly" value="64%" progress={64} detail="周日 09:00 重置" color="blue" />
-          <div className="two-up"><QuotaCard label="GLM · Coding" value="82%" progress={82} detail="5 小时窗口" color="violet" compact /><article className="balance-card"><div className="quota-head"><span><i className="live-dot green" />DeepSeek</span></div><strong>¥ 42.80</strong><p>账户余额</p></article></div>
-          <div className="sync-row"><span><Icon name="refresh" size={14} /> 已是最新</span><small>刚刚</small></div>
-        </div>
-        <div className="phone-nav"><span className="active"><i>◫</i>概览</span><span><i>◇</i>小组件</span><span><i>⚙</i>设置</span></div>
+        <img src="/assets/credex-app-screenshot.png" alt="Credex 应用真实视图，展示 SiliconFlow、Xiaomi MIMO 与 DeepSeek 服务状态" />
       </div>
     </div>
   )
 }
 
-function WidgetDemo({ wide = false }) {
+function WidgetVisual({ compact = false }) {
   return (
-    <div className={`widget-demo ${wide ? 'wide' : ''}`}>
-      <div className="widget-top"><span><i className="live-dot green" />{wide ? 'OPENAI CODEX' : 'WEEKLY'}</span><Icon name="refresh" size={16} /></div>
-      {wide ? <div className="widget-columns"><div><small>WEEKLY</small><strong>64%</strong><div className="widget-track"><i style={{ width: '64%' }} /></div><p>周日 09:00 重置</p></div><div><small>5 HOURS</small><strong>82%</strong><div className="widget-track"><i style={{ width: '82%' }} /></div><p>2 小时后重置</p></div></div> : <><strong className="widget-value">64%</strong><div className="widget-track"><i style={{ width: '64%' }} /></div><p>周日 09:00 重置</p></>}
-      <div className="widget-foot"><span><i className="live-dot green" />已是最新</span><small>22:00</small></div>
+    <div className={`actual-widget ${compact ? 'compact' : ''}`}>
+      <img src="/assets/credex-widget-screenshot.png" alt="Credex 4×2 桌面小组件真实效果" />
     </div>
   )
 }
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [styleMode, setStyleMode] = useState('material')
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -114,18 +93,18 @@ function App() {
         <section className="hero section">
           <div className="hero-glow glow-one" /><div className="hero-glow glow-two" />
           <div className="hero-copy" data-reveal><div className="pill"><span>Credex 1.0</span><i /> Android 10+</div><h1><span>所有 AI 余额</span><br className="mobile-break" /><span>与配额，</span><br /><em>一处掌握。</em></h1><p>把分散在不同平台的余额、Coding Plan 与时间窗口，整理成一个安静、准确、随时可见的状态中心。</p><div className="hero-actions"><a className="primary-button" href={repoUrl} target="_blank" rel="noreferrer">在 GitHub 获取 <Icon name="arrow" size={17} /></a><button className="secondary-button" onClick={() => goTo('overview')}>查看产品</button></div><div className="hero-meta"><span><Icon name="check" size={15} /> 开源</span><span><Icon name="check" size={15} /> 本机加密</span><span><Icon name="check" size={15} /> 无云端账户</span></div></div>
-          <div className="hero-product" data-reveal><div className="hero-phone-wrap"><PhoneDemo /></div><div className="floating-widget"><WidgetDemo wide /></div><div className="floating-note"><span>9</span><small>个服务品牌<br />已支持</small></div></div>
+          <div className="hero-product" data-reveal><div className="hero-phone-wrap"><PhoneDemo /></div><div className="floating-widget"><WidgetVisual compact /></div><div className="floating-note"><span>9</span><small>个服务品牌<br />已支持</small></div></div>
         </section>
 
         <section className="service-marquee" aria-label="支持的平台"><div>{services.concat(services).map((service, index) => <span key={`${service.name}-${index}`}><i className={`service-glyph ${service.tone}`}>{service.glyph}</i>{service.name}</span>)}</div></section>
 
         <section id="overview" className="overview section"><div className="section-intro" data-reveal><p className="kicker">Designed around clarity</p><h2>不是更多仪表盘。<br />是更少的分心。</h2><p>Credex 不试图替代服务商控制台。它只提取每天真正需要确认的信息，并让状态在恰当的位置出现。</p></div><div className="feature-grid">{featureCards.map((feature) => <article key={feature.number} data-reveal><span>{feature.number}</span><h3>{feature.title}</h3><p>{feature.body}</p></article>)}</div></section>
 
-        <section id="experience" className="experience section"><div className="experience-heading" data-reveal><div><p className="kicker">Two native languages</p><h2>选择属于你的<br />Android 体验。</h2></div><div className="mode-switch" role="group" aria-label="界面风格"><button className={styleMode === 'material' ? 'active' : ''} onClick={() => setStyleMode('material')}>Material</button><button className={styleMode === 'miuix' ? 'active' : ''} onClick={() => setStyleMode('miuix')}>Miuix</button></div></div><div className={`experience-stage ${styleMode}`} data-reveal><div className="experience-copy"><span className="experience-number">{styleMode === 'material' ? '01' : '02'}</span><h3>{styleMode === 'material' ? 'Material 3' : 'Miuix'}</h3><p>{styleMode === 'material' ? '遵循系统动态取色，也可以从预设强调色与调色板中选择。熟悉、开放，并与 Android 自然融合。' : '为小米设备提供原生感更强的布局、动效与可选模糊效果。轻盈、直接，保持系统一致性。'}</p><ul>{(styleMode === 'material' ? ['动态取色', '明暗主题', '多种调色板风格'] : ['原生 Miuix 组件', '可选高斯模糊', '悬浮导航体验']).map((item) => <li key={item}><Icon name="check" size={16} />{item}</li>)}</ul></div><div className="experience-visual"><PhoneDemo styleMode={styleMode} /></div></div></section>
+        <section id="experience" className="experience section"><div className="experience-heading" data-reveal><div><p className="kicker">Real interface, no mockup</p><h2>真实视图，<br />就是最好的介绍。</h2></div><p className="experience-note">页面中的应用画面来自当前版本真实截图，不使用概念稿或旧版渲染。</p></div><div className="experience-stage" data-reveal><div className="experience-copy"><span className="experience-number">01</span><h3>Miuix 视图</h3><p>服务名称、连接地址、余额或配额、更新时间与连接状态按真实层级呈现。宽松留白与悬浮导航让信息更容易扫读。</p><ul>{['真实服务数据层级', 'Material 3 与 Miuix 可选', '明暗主题与动态取色'].map((item) => <li key={item}><Icon name="check" size={16} />{item}</li>)}</ul></div><div className="experience-visual real-screenshot-visual"><PhoneDemo /></div></div></section>
 
         <section className="platforms section"><div className="platforms-heading" data-reveal><p className="kicker">Connected, your way</p><h2>常用服务，已经就位。</h2><p>从网页登录、设备授权到 API Key，每种连接方式都按平台能力独立适配。</p></div><div className="platform-grid">{services.map((service) => <article key={service.name} data-reveal><i className={`service-glyph ${service.tone}`}>{service.glyph}</i><div><strong>{service.name}</strong><small>{service.meta}</small></div><Icon name="check" size={17} /></article>)}</div></section>
 
-        <section id="widgets" className="widgets section"><div className="widgets-copy" data-reveal><p className="kicker">At a glance</p><h2>不打开应用，<br />也能知道状态。</h2><p>原生 2×2 与 4×2 桌面小组件，支持主服务、副服务、Token 数值折叠、高度与垂直偏移调整。</p><div className="widget-points"><span><Icon name="widget" size={18} />两种尺寸</span><span><Icon name="sliders" size={18} />独立配置</span><span><Icon name="refresh" size={18} />一键刷新</span></div></div><div className="widget-canvas" data-reveal><div className="wallpaper-orb orb-a" /><div className="wallpaper-orb orb-b" /><div className="widget-small-wrap"><WidgetDemo /></div><div className="widget-wide-wrap"><WidgetDemo wide /></div></div></section>
+        <section id="widgets" className="widgets section"><div className="widgets-copy" data-reveal><p className="kicker">Actual home-screen widget</p><h2>不打开应用，<br />也能知道状态。</h2><p>实际 4×2 小组件可同时显示主服务与副服务，保留余额、配额进度、连接状态和最后更新时间。</p><div className="widget-points"><span><Icon name="widget" size={18} />真实系统效果</span><span><Icon name="sliders" size={18} />主副服务配置</span><span><Icon name="refresh" size={18} />更新时间可见</span></div></div><div className="widget-canvas actual-widget-canvas" data-reveal><span className="actual-caption">4×2 · REAL DEVICE CAPTURE</span><WidgetVisual /></div></section>
 
         <section id="privacy" className="privacy section"><div className="privacy-card" data-reveal><div className="privacy-icon"><Icon name="shield" size={31} /></div><div><p className="kicker">Private by design</p><h2>凭据留在设备里。<br />这不是一句口号。</h2><p>登录会话、访问令牌与 API Key 使用 Android Keystore 加密存储。小组件与展示 Provider 只接触整理后的余额、配额和状态字段。</p></div><div className="privacy-list"><span><Icon name="lock" size={18} />Android Keystore</span><span><Icon name="shield" size={18} />最小展示字段</span><span><Icon name="check" size={18} />无第三方云同步</span></div></div></section>
 
