@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './styles.css'
 
 const repoUrl = 'https://github.com/NickWoluff/Credex'
+const releasesUrl = 'https://github.com/NickWoluff/Credex/releases'
 
 const services = [
   { name: 'OpenAI Codex', meta: '5 小时 · 周配额', glyph: 'OA', tone: 'black' },
@@ -120,7 +121,7 @@ function App() {
 
         <section id="privacy" className="privacy section"><div className="privacy-card" data-reveal><div className="privacy-icon"><Icon name="shield" size={31} /></div><div><p className="kicker">Private by design</p><h2>凭据留在设备里。<br />这不是一句口号。</h2><p>登录会话、访问令牌与 API Key 使用 Android Keystore 加密存储。小组件与展示 Provider 只接触整理后的余额、配额和状态字段。</p></div><div className="privacy-list"><span><Icon name="lock" size={18} />Android Keystore</span><span><Icon name="shield" size={18} />最小展示字段</span><span><Icon name="check" size={18} />无第三方云同步</span></div></div></section>
 
-        <section className="cta section" data-reveal><Brand /><h2>看清状态，<br />然后继续创造。</h2><p>Credex 是自由、开源的 Android 项目。</p><a className="primary-button light" href={repoUrl} target="_blank" rel="noreferrer"><Icon name="github" size={19} /> 查看源代码 <Icon name="arrow" size={17} /></a></section>
+        <section className="cta section" data-reveal><Brand /><h2>看清状态，<br />然后继续创造。</h2><p>Credex 是自由、开源的 Android 项目。</p><a className="primary-button light" href={releasesUrl} target="_blank" rel="noreferrer">即刻体验 <Icon name="arrow" size={17} /></a></section>
       </main>
 
       <footer className="section"><Brand compact /><p>AI 服务余额与配额中心</p><div><a href={repoUrl} target="_blank" rel="noreferrer">GitHub</a><span>© 2026 Credex</span></div></footer>
