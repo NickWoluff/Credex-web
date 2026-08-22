@@ -58,8 +58,20 @@ function PhoneDemo({ className = '' }) {
 
 function WidgetVisual({ compact = false }) {
   return (
-    <div className={`actual-widget ${compact ? 'compact' : ''}`}>
-      <img src="/assets/credex-widget-screenshot.png" alt="Credex 4×2 桌面小组件真实效果" />
+    <div className={`widget-render ${compact ? 'compact' : ''}`} role="img" aria-label="Credex 4×2 小组件，左侧显示 SiliconFlow 余额，右侧显示 Xiaomi MIMO Token Plan 配额">
+      <section className="widget-render-service primary-service">
+        <div className="widget-render-label"><i /> <span>SiliconFlow 账户余额</span></div>
+        <strong>¥ 924.02</strong>
+        <p>控制台已连接 · 含代金券 · 00:41</p>
+      </section>
+      <div className="widget-render-divider" />
+      <section className="widget-render-service secondary-service">
+        <div className="widget-render-label"><i /> <span>Xiaomi MIMO Token Plan</span></div>
+        <strong>0.3%</strong>
+        <div className="widget-render-progress"><i /></div>
+        <p>Lite · 已用 10.4M/4100M Credits</p>
+      </section>
+      <div className="widget-render-updated">最后更新 00:41</div>
     </div>
   )
 }
@@ -104,14 +116,14 @@ function App() {
 
         <section className="platforms section"><div className="platforms-heading" data-reveal><p className="kicker">Connected, your way</p><h2>常用服务，已经就位。</h2><p>从网页登录、设备授权到 API Key，每种连接方式都按平台能力独立适配。</p></div><div className="platform-grid">{services.map((service) => <article key={service.name} data-reveal><i className={`service-glyph ${service.tone}`}>{service.glyph}</i><div><strong>{service.name}</strong><small>{service.meta}</small></div><Icon name="check" size={17} /></article>)}</div></section>
 
-        <section id="widgets" className="widgets section"><div className="widgets-copy" data-reveal><p className="kicker">Actual home-screen widget</p><h2>不打开应用，<br />也能知道状态。</h2><p>实际 4×2 小组件可同时显示主服务与副服务，保留余额、配额进度、连接状态和最后更新时间。</p><div className="widget-points"><span><Icon name="widget" size={18} />真实系统效果</span><span><Icon name="sliders" size={18} />主副服务配置</span><span><Icon name="refresh" size={18} />更新时间可见</span></div></div><div className="widget-canvas actual-widget-canvas" data-reveal><span className="actual-caption">4×2 · REAL DEVICE CAPTURE</span><WidgetVisual /></div></section>
+        <section id="widgets" className="widgets section"><div className="widgets-copy" data-reveal><p className="kicker">Rendered from the real layout</p><h2>不打开应用，<br />也能知道状态。</h2><p>实际 4×2 小组件可同时显示主服务与副服务，保留余额、配额进度、连接状态和最后更新时间。</p><div className="widget-points"><span><Icon name="widget" size={18} />按实际布局重绘</span><span><Icon name="sliders" size={18} />主副服务配置</span><span><Icon name="refresh" size={18} />更新时间可见</span></div></div><div className="widget-canvas actual-widget-canvas" data-reveal><span className="actual-caption">4×2 · WEB RENDERED</span><WidgetVisual /></div></section>
 
         <section id="privacy" className="privacy section"><div className="privacy-card" data-reveal><div className="privacy-icon"><Icon name="shield" size={31} /></div><div><p className="kicker">Private by design</p><h2>凭据留在设备里。<br />这不是一句口号。</h2><p>登录会话、访问令牌与 API Key 使用 Android Keystore 加密存储。小组件与展示 Provider 只接触整理后的余额、配额和状态字段。</p></div><div className="privacy-list"><span><Icon name="lock" size={18} />Android Keystore</span><span><Icon name="shield" size={18} />最小展示字段</span><span><Icon name="check" size={18} />无第三方云同步</span></div></div></section>
 
         <section className="cta section" data-reveal><Brand /><h2>看清状态，<br />然后继续创造。</h2><p>Credex 是自由、开源的 Android 项目。</p><a className="primary-button light" href={repoUrl} target="_blank" rel="noreferrer"><Icon name="github" size={19} /> 查看源代码 <Icon name="arrow" size={17} /></a></section>
       </main>
 
-      <footer className="section"><Brand compact /><p>AI 服务余额与配额中心</p><div><a href={repoUrl} target="_blank" rel="noreferrer">GitHub</a><span>GPL-3.0</span><span>© 2026 Credex</span></div></footer>
+      <footer className="section"><Brand compact /><p>AI 服务余额与配额中心</p><div><a href={repoUrl} target="_blank" rel="noreferrer">GitHub</a><span>© 2026 Credex</span></div></footer>
     </div>
   )
 }
