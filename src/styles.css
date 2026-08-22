@@ -216,7 +216,7 @@ h1, h2, h3, p { margin-top: 0; }
 .widget-wide-wrap { position: absolute; width: min(440px, calc(100% - 70px)); right: 34px; bottom: 70px; transform: rotate(2deg); }
 .actual-widget-canvas { min-height: 0; padding: 30px 26px; display: flex; align-items: center; container-type: inline-size; background: radial-gradient(circle at 14% 18%, rgba(255,255,255,.82), transparent 27%), linear-gradient(145deg, #dce8f9, #d9d2ee 52%, #ead9e3); }
 .actual-widget-canvas:before { display: none; }
-.actual-widget-canvas .widget-render { position: relative; z-index: 1; }
+.actual-widget-canvas .widget-render { position: relative; z-index: 1; border-radius: 4.65cqw; }
 .actual-caption { position: absolute; z-index: 2; top: 14px; right: 25px; color: rgba(26,28,35,.42); font-size: 8px; letter-spacing: .1em; font-weight: 700; }
 
 .privacy { padding-top: 135px; padding-bottom: 135px; }
