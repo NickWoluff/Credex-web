@@ -9,7 +9,7 @@ export function fadeBetween(value, start, end) {
 
 const playbackDuration = 11800
 
-export function useFilmMotion(track, sticky, scrubber) {
+export function useFilmMotion(track, sticky, visual, scrubber) {
   const [enabled, setEnabled] = useState(false)
   const [active, setActive] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -43,6 +43,12 @@ export function useFilmMotion(track, sticky, scrubber) {
       const start = section.getBoundingClientRect().top + scroll - inset
       const distance = motion.matches ? Math.max(0, section.offsetHeight - stage.offsetHeight) : 0
       layout.current = { start, distance, progress: layout.current?.progress ?? 0 }
+      const art = visual.current
+      if (art.clientWidth && art.clientHeight) {
+        const aspect = art.clientWidth / art.clientHeight
+        // 后备图片由宽度为 8 的方形镜头导出，按当前取景宽度摆放。
+        art.style.setProperty('--poster-width', (8 / Math.max(7.6 * aspect, 7.52) * 100) + '%')
+      }
     }
 
     const update = (force = false) => {
@@ -52,20 +58,27 @@ export function useFilmMotion(track, sticky, scrubber) {
       if (progress === lastProgress && !force) return
 
       lastProgress = progress
-      const introExit = fadeBetween(progress, 0.14, 0.26)
+      const introExit = fadeBetween(progress, 0.18, 0.30)
       const quotaEnter = fadeBetween(progress, 0.3, 0.46)
-      const detailEnter = fadeBetween(progress, 0.265, 0.42)
+      const detailEnter = fadeBetween(progress, 0.302, 0.42)
       const detailExit = fadeBetween(progress, 0.56, 0.70)
       const widgetEnter = fadeBetween(progress, 0.705, 0.9)
-      const chapter = progress < 0.262 ? 0 : progress < 0.703 ? 1 : 2
+      const phoneExit = fadeBetween(progress, 0.55, 0.82)
+      const phoneReveal = fadeBetween(progress, 0.025, 0.23) * (1 - fadeBetween(progress, 0.77, 0.82))
+      const quotaFocus = fadeBetween(progress, 0.16, 0.42)
+      const chapter = progress < 0.301 ? 0 : progress < 0.703 ? 1 : 2
 
       stage.style.setProperty('--intro-exit', introExit)
       stage.style.setProperty('--detail-enter', detailEnter)
       stage.style.setProperty('--detail-exit', detailExit)
       stage.style.setProperty('--quota-enter', quotaEnter)
       stage.style.setProperty('--widget-enter', widgetEnter)
-      stage.style.setProperty('--light-shift', fadeBetween(progress, 0.12, 0.48))
+      stage.style.setProperty('--phone-exit', phoneExit)
+      stage.style.setProperty('--phone-reveal', phoneReveal)
+      stage.style.setProperty('--quota-focus', quotaFocus)
+      stage.style.setProperty('--light-shift', quotaFocus)
       stage.style.setProperty('--film-progress', progress)
+      stage.dataset.chapter = String(chapter)
 
       if (scrubber.current) scrubber.current.value = Math.round(progress * 1000)
       if (chapter !== lastChapter) {
@@ -121,6 +134,7 @@ export function useFilmMotion(track, sticky, scrubber) {
     const resize = 'ResizeObserver' in window ? new ResizeObserver(onResize) : null
     resize?.observe(section)
     resize?.observe(stage)
+    resize?.observe(visual.current)
     onResize()
 
     return () => {
@@ -138,7 +152,7 @@ export function useFilmMotion(track, sticky, scrubber) {
       document.removeEventListener('visibilitychange', onVisibility)
       motion.removeEventListener('change', onPreference)
     }
-  }, [scrubber, sticky, stop, track])
+  }, [scrubber, sticky, stop, track, visual])
 
   useEffect(() => {
     paint.current?.(true)

@@ -126,6 +126,9 @@ h1, h2, h3, p, figure { margin: 0; }
   --detail-exit: 0;
   --quota-enter: 0;
   --widget-enter: 0;
+  --phone-exit: 0;
+  --phone-reveal: 0;
+  --quota-focus: 0;
   --film-progress: 0;
   --light-shift: 0;
   position: relative;
@@ -201,9 +204,6 @@ h1, h2, h3, p, figure { margin: 0; }
 .title-period { color: var(--red); }
 .hero-title-line {
   display: block;
-  overflow: hidden;
-  padding-bottom: .13em;
-  margin-bottom: -.13em;
 }
 .hero-title-line > span {
   display: block;
@@ -212,11 +212,15 @@ h1, h2, h3, p, figure { margin: 0; }
 .film-track[data-motion="true"] .hero-title-line > span {
   animation: title-reveal .85s cubic-bezier(.16, 1, .3, 1) both;
 }
+.film-track[data-motion="true"] .hero-title-line {
+  animation: title-mask .96s linear both;
+}
 .film-track[data-motion="true"] .hero-title-line + .hero-title-line > span { animation-delay: .11s; }
 .film-track[data-motion="true"] .intro-copy > :is(.hero-description, .hero-actions) {
   animation: intro-reveal .68s var(--ease-out) .17s both;
 }
 @keyframes title-reveal { from { transform: translateY(108%); } }
+@keyframes title-mask { 0%, 99% { clip-path: inset(-12% -10% -17%); } }
 @keyframes intro-reveal { from { opacity: .12; transform: translateY(10px); } }
 .film-copy h2 {
   margin-block: 21px 24px;
@@ -267,6 +271,7 @@ h1, h2, h3, p, figure { margin: 0; }
 
 .film-art {
   min-width: 0;
+  min-height: 0;
   align-self: stretch;
   position: relative;
   isolation: isolate;
@@ -310,28 +315,31 @@ h1, h2, h3, p, figure { margin: 0; }
 }
 .film-fallback {
   opacity: 1;
-  transition: opacity .36s ease;
 }
 .film-art[data-modeled="true"] .film-fallback { opacity: 0; }
 .studio-canvas { opacity: 0; transition: opacity .36s ease; }
 .film-art[data-modeled="true"] .studio-canvas { opacity: 1; }
 .fallback-ring, .fallback-phone {
-  width: 100%;
-  height: 100%;
+  width: var(--poster-width, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  max-width: none;
   position: absolute;
-  inset: 0;
-  object-fit: contain;
+  top: 50%;
+  left: 50%;
   pointer-events: none;
 }
 .fallback-ring {
-  transform: translateY(calc(12px * var(--detail-enter))) rotate(calc(155deg * var(--film-progress)));
+  transform: translate(-50%, -50%)
+    rotate(calc(22deg * var(--quota-focus) - 15deg * var(--phone-exit)))
+    scale(calc(1 - .04 * var(--quota-focus)));
 }
 .fallback-phone {
-  opacity: calc(1 - var(--widget-enter));
+  opacity: var(--phone-reveal);
   transform:
-    translate3d(calc(-9% * var(--detail-enter)), calc(-3% * var(--detail-enter) + 61% * var(--widget-enter)), 0)
-    rotate(calc(13deg * var(--detail-enter) + 12deg * var(--widget-enter)))
-    scale(calc(1 + .18 * var(--detail-enter) - .45 * var(--widget-enter)));
+    translate3d(calc(-50% - 9% * var(--quota-focus) * (1 - var(--phone-exit))), -50%, 0)
+    rotate(calc(10deg * var(--quota-focus) - 14deg * var(--phone-exit)))
+    scale(calc((1 + .1 * var(--quota-focus)) * (1 - var(--phone-exit)) * var(--phone-reveal)));
 }
 
 .quota-card, .balance-card {
@@ -389,7 +397,7 @@ h1, h2, h3, p, figure { margin: 0; }
   z-index: 2;
   top: 50%;
   left: 50%;
-  width: min(83%, 600px);
+  width: min(67%, 505px);
   container-type: inline-size;
   opacity: var(--widget-enter);
   transform: translate3d(-50%, calc(-50% + 75px * (1 - var(--widget-enter))), 0) scale(calc(.7 + .3 * var(--widget-enter))) rotate(calc(-8deg * (1 - var(--widget-enter))));
@@ -434,7 +442,10 @@ h1, h2, h3, p, figure { margin: 0; }
 }
 .film-chapters button:first-child { text-align: left; }
 .film-chapters button:last-child { text-align: right; }
-.film-chapters button:hover, .film-chapters button[aria-current="step"] { color: #a93229; }
+.film-chapters button:hover,
+.film-sticky[data-chapter="0"] .film-chapters button:nth-child(1),
+.film-sticky[data-chapter="1"] .film-chapters button:nth-child(2),
+.film-sticky[data-chapter="2"] .film-chapters button:nth-child(3) { color: #a93229; }
 .film-scrubber {
   appearance: none;
   display: block;
@@ -693,7 +704,7 @@ h1, h2, h3, p, figure { margin: 0; }
   position: absolute;
   top: 53%;
   right: -9%;
-  background: url('/assets/credex-studio-ring.webp') center / contain no-repeat;
+  background: url('/assets/credex-progress-ring.webp') center / contain no-repeat;
   opacity: .73;
   transform: translateY(-45%) rotate(-18deg);
 }
@@ -772,7 +783,7 @@ h1, h2, h3, p, figure { margin: 0; }
   .balance-card img { width: 17px; height: 17px; }
   .balance-card span { font-size: 9px; }
   .balance-card strong { font-size: 16px; }
-  .film-widget { width: min(96%, 430px); }
+  .film-widget { width: min(82%, 390px); }
   .film-controls { min-height: 70px; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 9px; }
   .film-play { padding: 0; min-width: 34px; }
   .film-play span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

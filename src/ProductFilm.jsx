@@ -111,9 +111,9 @@ function FilmArt({ enabled, visual, registerScene }) {
       <div className="studio-light studio-light-blue" aria-hidden="true" />
       <div className="studio-light studio-light-green" aria-hidden="true" />
       <div className="studio-floor" aria-hidden="true" />
-      <div className="film-fallback" role="img" aria-label={screenshotDescription}>
-        <img className="fallback-ring" src="/assets/credex-studio-ring.webp" alt="" width="600" height="600" fetchPriority="high" />
-        <img className="fallback-phone" src="/assets/credex-studio-phone.webp" alt="" width="780" height="780" fetchPriority="high" />
+      <div className="film-fallback">
+        <img className="fallback-ring" src="/assets/credex-progress-ring.webp" alt="" width="600" height="600" fetchPriority="high" />
+        <img className="fallback-phone" src="/assets/credex-progress-phone.webp" alt={screenshotDescription} width="780" height="780" fetchPriority="high" />
       </div>
       <canvas ref={canvas} className="studio-canvas" aria-hidden="true" />
       <div className="quota-card" aria-hidden="true">
@@ -167,7 +167,7 @@ export function ProductFilm() {
   const sticky = useRef(null)
   const visual = useRef(null)
   const scrubber = useRef(null)
-  const { active, enabled, playing, seek, skip, togglePlayback, registerScene } = useFilmMotion(track, sticky, scrubber)
+  const { active, enabled, playing, seek, skip, togglePlayback, registerScene } = useFilmMotion(track, sticky, visual, scrubber)
 
   return (
     <>
